@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAF6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+      <path fill="url(#lg)" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round" fill-rule="evenodd" d="M17.63 8.34L18.22 4.40L21.78 4.40L22.37 8.34L26.57 10.08L29.77 7.71L32.29 10.23L29.92 13.43L31.66 17.63L35.60 18.22L35.60 21.78L31.66 22.37L29.92 26.57L32.29 29.77L29.77 32.29L26.57 29.92L22.37 31.66L21.78 35.60L18.22 35.60L17.63 31.66L13.43 29.92L10.23 32.29L7.71 29.77L10.08 26.57L8.34 22.37L4.40 21.78L4.40 18.22L8.34 17.63L10.08 13.43L7.71 10.23L10.23 7.71L13.43 10.08Z M20 9.5a10.5 10.5 0 1 0 0 21a10.5 10.5 0 1 0 0-21Z"/>
+      <path d="M20 14.6L24.7 22.7L15.3 22.7Z" fill="none" stroke="#F4F7FC" stroke-width="1.3" stroke-linejoin="round" opacity=".9"/>
+      <g fill="#F4F7FC"><circle cx="20" cy="14.6" r="1.9"/><circle cx="24.7" cy="22.7" r="1.9"/><circle cx="15.3" cy="22.7" r="1.9"/></g>
+</svg>

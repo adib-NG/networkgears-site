@@ -12,7 +12,11 @@
 {%- assign lead = hero | split: '</h1>' | last | split: '</p>' | first | strip_html | strip -%}
 {%- assign sections = body | split: '<section ' -%}
 {%- if body contains 'id="global"' -%}
-  {%- assign location = body | split: 'id="global"' | last | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}
+  {%- assign area = body | split: 'id="global"' | last | split: '</section>' | first -%}
+  {%- assign location = area | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}
+  {%- if area contains '</strong>' -%}
+    {%- assign company = area | split: '</strong>' | first | split: '<strong' | last | prepend: '<strong' | strip_html | strip -%}
+  {%- endif -%}
 {%- endif -%}
 {%- assign contact = body | split: 'id="contact"' | last | split: '</section>' | first -%}
 {%- assign revision = site.github.build_revision | default: 'local' -%}
@@ -21,7 +25,7 @@
 {%- capture reference -%}
 # {{ brand }}
 
-> {{ lead }}{% if location != blank %} {{ location }}{% endif %}
+> {{ lead }}{% if company != blank %} {{ company }}{% elsif location != blank %} {{ location }}{% endif %}
 
 {% if body contains 'id="contact"' and contact contains 'mailto:' and contact contains '<h2' -%}
 {{ contact | split: '<h2' | last | split: '</h2>' | first | prepend: '<h2' | strip_html | strip }} Email {{ contact | split: 'mailto:' | last | split: '"' | first | split: '?' | first }}.

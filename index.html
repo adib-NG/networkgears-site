@@ -26,6 +26,13 @@
         "url": "https://networkgears.com/",
         "email": "hello@networkgears.com",
         "description": "IT infrastructure consulting, enterprise network deployment, hardware procurement, data center integration and identity migration.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Las Vegas",
+          "addressRegion": "NV",
+          "addressCountry": "US"
+        },
+        "location": {"@type": "City", "name": "San Diego, California"},
         "areaServed": [{"@type": "City", "name": "San Diego, California"}, "Worldwide"],
         "sameAs": [
           "https://www.linkedin.com/company/network-gears",
@@ -717,6 +724,18 @@
     .bp-sheet.bp-zoomed img { min-width:1000px; max-width:none; }
     .bp-download-status { padding:12px 24px; color:#a2b6c8; font-size:12px; }
     @media(max-width:600px) { #bp-dialog { width:calc(100vw - 16px); max-height:94svh; border-radius:14px; } .bp-toolbar { padding:16px; align-items:start; flex-wrap:wrap; gap:12px; } .bp-toolbar h2 { font-size:18px; } .bp-actions { width:100%; justify-content:space-between; } .bp-actions .btn { flex:1; justify-content:center; } .bp-sheet { padding:12px; } .bp-offer { grid-template-columns:32px 1fr; gap:12px; } .bp-mark { width:32px; height:42px; font-size:10px; } }
+
+    /* Static project index, also available without the interactive stack. */
+    #services { scroll-margin-top: 56px; background: linear-gradient(120deg, #0e1c2a, #0a111e); }
+    .guide-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(26px,4vw,64px); margin-top:52px; }
+    .guide-index h3 { font-size:clamp(20px,1.7vw,26px); margin-bottom:19px; }
+    .guide-index ul { list-style:none; padding:0; }
+    .guide-index li { border-top:1px solid var(--line-2); }
+    .guide-index a { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:17px 0; font-size:15px; line-height:1.55; color:var(--fog); text-decoration:none; }
+    .guide-index a:hover, .guide-index a:focus-visible { color:#83eee6; }
+    .guide-index a:focus-visible { outline:2px solid var(--cyan); outline-offset:5px; }
+    .guide-index a span { color:#83eee6; font-size:19px; }
+    @media(max-width:820px) { .guide-index { grid-template-columns:1fr; margin-top:34px; } .guide-index a { padding-block:13px; } }
   </style>
   <noscript>
     <style>
@@ -796,7 +815,7 @@
     <div class="hero-copy">
       <div class="hero-eyebrow">Independent IT expertise / San Diego + worldwide</div>
       <h1>Infrastructure <span class="u">your team</span> can run without us.</h1>
-      <p>Network Gears deploys enterprise networks, sources GPU servers, switches and optics, and migrates identity providers. Our San Diego team documents each system so your people can run it.</p>
+      <p>Network Gears deploys enterprise networks, sources GPU servers, switches and optics, and migrates identity providers. We document each system so your team can run it.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid mag" href="mailto:hello@networkgears.com?subject=Free%20infrastructure%20review">
           Book a free review
@@ -807,7 +826,7 @@
       <small class="hero-note">30 minutes with an engineer. A clear next step, yours to keep.</small>
       <noscript><a class="btn btn-line" href="#services">Browse project guides</a></noscript>
       <div class="proof" aria-label="Experience">
-        <div><b data-count="20" data-suffix="+">20+</b><span>years in infrastructure</span></div>
+        <div><b data-count="20" data-suffix="+">20+</b><span>years of team experience</span></div>
         <div><b data-count="80" data-suffix="+">80+</b><span>businesses supported</span></div>
         <div><b data-count="45" data-suffix="+">45+</b><span>countries delivered</span></div>
       </div>
@@ -1059,14 +1078,14 @@
   <div class="wrap globe-grid">
     <div>
       <div class="kicker">Where we work</div>
-      <h2 class="wipe">Based in San Diego, CA. Delivered in over 45 countries.</h2>
-      <p class="lede rise"><strong style="color:var(--white);font-weight:600">Local support, global reach.</strong> Multi-site rollouts, hardware procurement across borders, and continuity planning for teams that do not all sit in one building. Drag the globe, or pick a city to see a route.</p>
+      <h2 class="wipe">San Diego operations. Delivery in over 45 countries.</h2>
+      <p class="lede rise"><strong style="color:var(--white);font-weight:600">Network Gears LLC is a Nevada company with operations in San Diego, California.</strong> Our business address is in Las Vegas. Our San Diego team coordinates enterprise networking, hardware procurement and data center deployments worldwide.</p>
       <ul class="cities" id="cities" aria-label="Example delivery locations"></ul>
       <div class="route" id="route" aria-live="polite"></div>
       <div class="pillars">
-        <div class="pillar"><div><h4>Global procurement and logistics</h4><p>Hardware sourced, shipped, and cleared through customs to wherever the rack is going.</p></div></div>
+        <div class="pillar"><div><h4>Global procurement and logistics</h4><p>We coordinate hardware sourcing, freight, customs brokerage and site receiving with the parties appointed for each destination.</p></div></div>
         <div class="pillar"><div><h4>Standardized multi-site rollouts</h4><p>One design, deployed the same way in every office, data center, and remote site.</p></div></div>
-        <div class="pillar"><div><h4>Regional compliance and continuity</h4><p>Built to local regulatory requirements, with failover that keeps every region online.</p></div></div>
+        <div class="pillar"><div><h4>Regional compliance and continuity</h4><p>Plan local requirements, site access and backup connectivity with the operator for each region.</p></div></div>
       </div>
     </div>
     <div class="globe-wrap" id="globe-wrap"><canvas id="globe" aria-label="Rotating globe showing delivery routes from San Diego" role="img"></canvas></div>
@@ -1139,18 +1158,41 @@
   </div>
 </section>
 
-<!-- CTA -->
+<!-- PROJECT GUIDES -->
 <section id="services" class="section" aria-labelledby="service-pages-title">
   <div class="wrap">
     <div class="kicker">Project guides</div>
-    <h2 id="service-pages-title">Explore a specific project</h2>
-    <ul style="display:flex;flex-wrap:wrap;gap:1rem 2rem;margin:1rem 0 0;padding-left:1.25rem">
-      <li><a href="/services/san-diego-it-infrastructure-consulting/" style="text-decoration:underline;text-underline-offset:.2em">IT infrastructure consulting</a></li>
-      <li><a href="/services/identity-and-sso-migration/" style="text-decoration:underline;text-underline-offset:.2em">Identity and SSO migration</a></li>
-      <li><a href="/services/data-center-deployment-and-hardware-sourcing/" style="text-decoration:underline;text-underline-offset:.2em">Data center deployment and hardware sourcing</a></li>
-    </ul>
+    <h2 id="service-pages-title">What are you planning?</h2>
+    <nav class="guide-index" aria-labelledby="service-pages-title">
+      <div>
+        <h3>Equipment</h3>
+        <ul>
+          <li><a href="/services/enterprise-switch-procurement/">Enterprise switch procurement <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/optical-transceivers-100g-400g-800g/">100G, 400G and 800G optical transceivers <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/nvidia-gpu-servers-ai-infrastructure/">NVIDIA GPU servers and AI infrastructure <span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Delivery and installation</h3>
+        <ul>
+          <li><a href="/services/data-center-deployment-and-hardware-sourcing/">Data center deployment and enterprise hardware sourcing <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/global-hardware-procurement-logistics/">Global hardware procurement and logistics <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/data-center-rack-integration-deployment/">Data center rack integration and deployment <span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Consulting and experience</h3>
+        <ul>
+          <li><a href="/services/san-diego-it-infrastructure-consulting/">IT infrastructure consulting in San Diego <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/identity-and-sso-migration/">Identity and single sign-on migration <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/enterprise-deployment-case-studies/">Enterprise deployment case studies <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/manufacturers-technology-partners/">Manufacturers and technology partners <span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </nav>
   </div>
 </section>
+<!-- CTA -->
 <section id="contact" class="section">
   <div class="wrap cta">
     <h2 class="wipe">Start with a free 30&#8209;minute infrastructure review.</h2>
@@ -1182,7 +1224,7 @@
       <li><a href="#services">Project guides</a></li>
       <li><a href="mailto:hello@networkgears.com">hello@networkgears.com</a></li>
     </ul>
-    <span>&copy; 2026 Network Gears. San Diego, California.</span>
+    <span>&copy; 2026 Network Gears LLC.</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied hello@networkgears.com</div>
@@ -1485,7 +1527,7 @@
     const CMDS = {
       help: () => { print('w', 'commands'); print('', '  help        this list'); print('', '  stack       what we build'); print('', '  where       where we deliver'); print('', '  how         ways to engage'); print('', '  book        email us for a free review'); print('', '  go <name>   jump to a section (stack, sketch, where, why, how, book)'); print('', '  shape <n>   morph the hero (1-6)'); print('', '  size s|m|l   resize this window, max for full screen'); print('w', 'games'); print('', '  snake        yes, in a terminal, on an IT website'); print('', '  incident     you are on call. three choices. minutes of downtime count.'); print('', '  uptime, whoami, ls, cat readme, clear, exit'); },
       stack: () => { ['identity and access', 'network design', 'compute and storage', 'cloud and migration', 'devices and endpoints', 'security and compliance', 'automation and operations'].forEach((l, i) => print('', '  L' + (i + 1) + '  ' + l)); print('dim', '  each one designed, built, documented, handed off'); },
-      where: () => { print('', 'based in San Diego, CA. local support, global reach.'); print('', 'delivered in over 45 countries. recent: Las Vegas, Washington DC, São Paulo, London, Frankfurt, Dubai, Singapore, Tokyo, Sydney'); },
+      where: () => { print('', 'Nevada company with operations in San Diego, CA. business address in Las Vegas, NV.'); print('', 'delivered in over 45 countries. recent: Las Vegas, Washington DC, São Paulo, London, Frankfurt, Dubai, Singapore, Tokyo, Sydney'); },
       how: () => { print('', '  hourly consulting     a specific problem or a second opinion'); print('', '  fixed-scope project   a defined outcome with a deadline'); print('', '  managed services      we keep running what we built'); print('', '  service package       predictable improvement, predictable cost'); },
       book: () => { print('ok', 'opening your mail client...'); setTimeout(() => { window.location.href = 'mailto:hello@networkgears.com?subject=Free%20infrastructure%20review'; }, 400); },
       contact: () => CMDS.book(), email: () => CMDS.book(),

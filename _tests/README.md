@@ -11,3 +11,16 @@ Edit the HTML and push as usual. GitHub Pages renders [the index](https://networ
 - Give new homepage sections an `id` and a `kicker` or `h2`. Use the engagement buttons' `data-summary` attributes for the descriptions shared with the interactive tabs. Keep client-side scripts and configuration out of the editorial text. Update the includes and check the rendered files when changing the HTML structure.
 - To preview locally with Jekyll 3.10 installed, run `jekyll build` followed by `python3 _tests/check_llms.py`. When GitHub metadata is unavailable, a local build uses the revision label `local`.
 - After Pages finishes deploying, run `python3 _tests/check_llms.py --live` from the same commit. This checks all three URLs, compares their revision with the first 12 characters of `git rev-parse HEAD`, and checks the content and links against the checkout. Never commit the generated `_site/` directory.
+
+## Service guides and search discovery
+
+The HTML under `services/` is the source. The seven detailed guides use shared CSS, progressive enhancements and SVG illustrations under `assets/guides/`. No bundler or JavaScript runtime is required to publish the site. Edit text and the associated JSON-LD in the HTML together. Keep the homepage directory, relevant cross-links, canonical URL, metadata, heading and email brief in sync. Keep pricing, customer identities, identifiers, and private source materials out of published examples.
+
+Run the following checks from the repository root with Python 3.9+ and Node.js 18+.
+
+```sh
+python3 _tests/check_guides.py
+node _tests/check_guides.cjs
+```
+
+The Python check covers static page links, fragment targets, robots permissions, structured data, local assets and email drafts. The JavaScript check covers the optics count and optional clipboard button. Run the Jekyll and text reference checks above for sitemap and generated text coverage. The live test checks the published revision after deployment. Search engine indexing must be checked separately in a verified webmaster account.
