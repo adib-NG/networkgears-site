@@ -1,28 +1,4 @@
-# Network Gears
-
-> Network Gears is an IT infrastructure consultancy based in San Diego, California. We design, build, and document networks, identity systems, cloud environments, data centers, and endpoints for businesses worldwide.
-
-Our engineers can hand a finished project over to your team or stay on to manage it. To request a free 30-minute infrastructure review, email hello@networkgears.com.
-
-## Overview
-
-- [Network Gears](https://networkgears.com/)
-- [Full service descriptions, project questions, and contact information in Markdown](https://networkgears.com/llms-full.txt)
-
-## Project guides
-
-- [IT infrastructure consulting in San Diego](https://networkgears.com/services/san-diego-it-infrastructure-consulting/)
-- [Identity and single sign-on migration](https://networkgears.com/services/identity-and-sso-migration/)
-- [Data center deployment and enterprise hardware sourcing](https://networkgears.com/services/data-center-deployment-and-hardware-sourcing/)
-
-## Working with Network Gears
-
-- [Infrastructure services](https://networkgears.com/#stack)
-- [Global procurement and multi-site rollouts](https://networkgears.com/#global)
-- [Consulting, projects, managed services, and service packages](https://networkgears.com/#how)
-- [Free infrastructure review](https://networkgears.com/#contact)
-
-## Optional
-
-- [Sketch an environment and download an infrastructure blueprint](https://networkgears.com/#sketch)
-- [Simulate an internet outage with and without a backup link](https://networkgears.com/#resilience)
+---
+layout: null
+---
+{% include llms.liquid -%}

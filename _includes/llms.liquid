@@ -1,0 +1,99 @@
+{%- comment -%}
+  GitHub Pages renders the same source as either a link index or a full reference.
+  Read the public static HTML directly, without requiring front matter on pages.
+{%- endcomment -%}
+{%- capture domain -%}{% include_relative CNAME %}{%- endcapture -%}
+{%- assign origin = domain | strip | prepend: 'https://' -%}
+{%- capture home -%}{% include_relative index.html %}{%- endcapture -%}
+{%- assign brand = home | split: '</title>' | first | split: '<title>' | last | split: '|' | first | strip_html | strip -%}
+{%- assign body = home | split: '</head>' | last | split: '<footer' | first | split: '<script' | first -%}
+{%- assign hero = body | split: '<header' | last | split: '</header>' | first -%}
+{%- assign headline = hero | split: '</h1>' | first | split: '<h1' | last | prepend: '<h1' | strip_html | strip -%}
+{%- assign lead = hero | split: '</h1>' | last | split: '</p>' | first | strip_html | strip -%}
+{%- assign sections = body | split: '<section ' -%}
+{%- if body contains 'id="global"' -%}
+  {%- assign location = body | split: 'id="global"' | last | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}
+{%- endif -%}
+{%- assign contact = body | split: 'id="contact"' | last | split: '</section>' | first -%}
+{%- assign revision = site.github.build_revision | default: 'local' -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- capture reference -%}
+# {{ brand }}
+
+> {{ lead }}{% if location != blank %} {{ location }}{% endif %}
+
+{% if body contains 'id="contact"' and contact contains 'mailto:' and contact contains '<h2' -%}
+{{ contact | split: '<h2' | last | split: '</h2>' | first | prepend: '<h2' | strip_html | strip }} Email {{ contact | split: 'mailto:' | last | split: '"' | first | split: '?' | first }}.
+
+{% endif -%}
+Site revision `{{ revision | slice: 0, 12 }}`
+
+{% unless page.expanded -%}
+## Overview
+
+- [{{ brand }}]({{ origin }}/)
+- [Full service descriptions, project guides and FAQs]({{ origin }}/llms-full.txt)
+{% else -%}
+[{{ brand }}]({{ origin }}/)
+
+{{ headline }}
+{%- if hero contains 'class="proof"' -%}
+  {%- assign stats = hero | split: 'class="proof"' | last | split: '<b ' -%}
+  {{- nl -}}
+  {%- for stat in stats offset:1 -%}
+    {{- nl -}}- {{ stat | split: '</span>' | first | prepend: '<b ' | replace: '</b>', ' ' | strip_html | strip }}
+  {%- endfor -%}
+{%- endif %}
+{% endunless %}
+## Project guides
+{{- nl -}}
+{%- assign files = site.static_files | sort: 'path' -%}
+{%- for item in files -%}
+  {%- if item.extname != '.html' or item.name == '404.html' or item.path contains ' ' -%}{%- continue -%}{%- endif -%}
+  {%- assign route = item.path | prepend: '/' | replace_first: '//', '/' -%}
+  {%- if route == '/index.html' -%}{%- continue -%}{%- endif -%}
+  {%- assign source_path = route | remove_first: '/' -%}
+  {%- capture source -%}{% include_relative {{ source_path }} %}{%- endcapture -%}
+  {%- assign head = source | split: '</head>' | first | downcase -%}
+  {%- if head contains 'noindex' -%}{%- continue -%}{%- endif -%}
+  {%- unless source contains '<main' and source contains '</main>' -%}{%- continue -%}{%- endunless -%}
+  {%- assign main = source | split: '<main' | last | split: '</main>' | first -%}
+  {%- unless main contains '<h1' and main contains '</h1>' -%}{%- continue -%}{%- endunless -%}
+  {%- assign title = main | split: '<h1' | last | split: '</h1>' | first | prepend: '<h1' | strip_html | strip -%}
+  {%- if item.name == 'index.html' -%}{%- assign route = route | replace: '/index.html', '/' -%}{%- endif -%}
+  {%- if page.expanded -%}
+    {{- nl -}}### [{{ title }}]({{ origin }}{{ route }})
+    {%- include llms-blocks.liquid html=main -%}
+    {{- nl -}}
+  {%- else -%}
+    {{- nl -}}- [{{ title }}]({{ origin }}{{ route }})
+  {%- endif -%}
+{%- endfor -%}
+{%- unless page.expanded -%}{{- nl -}}{%- endunless -%}
+{{- nl -}}## On the homepage
+{{- nl -}}
+{%- for part in sections offset:1 -%}
+  {%- assign opening = part | split: '>' | first -%}
+  {%- unless opening contains 'id="' -%}{%- continue -%}{%- endunless -%}
+  {%- assign anchor = opening | split: 'id="' | last | split: '"' | first -%}
+  {%- if anchor == 'services' -%}{%- continue -%}{%- endif -%}
+  {%- assign section = part | split: '</section>' | first -%}
+  {%- if section contains 'class="kicker">' -%}
+    {%- assign label = section | split: 'class="kicker">' | last | split: '</div>' | first | split: ' / ' | first | strip_html | strip -%}
+  {%- elsif section contains '<h2' -%}
+    {%- assign label = section | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}
+    {%- assign section = section | split: '</h2>' | last -%}
+  {%- else -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- if page.expanded -%}
+    {{- nl -}}### [{{ label }}]({{ origin }}/#{{ anchor }})
+    {%- include llms-blocks.liquid html=section -%}
+    {{- nl -}}
+  {%- else -%}
+    {{- nl -}}- [{{ label }}]({{ origin }}/#{{ anchor }})
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{ reference | strip | replace: '&#8209;', '-' | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | replace: '&quot;', '"' | replace: '&#39;', "'" }}

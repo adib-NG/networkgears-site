@@ -1,0 +1,49 @@
+{%- comment -%}
+  Keep editorial blocks in document order. Only emit text between matching tags.
+  Inline formatting is flattened. Ignore scripts, styles, diagrams and UI controls.
+{%- endcomment -%}
+{%- assign parts = include.html | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | split: '<' -%}
+{%- assign closing = '' -%}
+{%- assign ignore_until = '' -%}
+{%- assign in_list = false -%}
+{%- for token in parts offset:1 -%}
+  {%- assign tag = token | split: '>' | first -%}
+  {%- assign name = tag | split: ' ' | first | downcase -%}
+  {%- if ignore_until != '' -%}
+    {%- unless name == ignore_until -%}{%- continue -%}{%- endunless -%}
+    {%- assign ignore_until = '' -%}
+  {%- elsif name == 'script' or name == 'style' or name == 'svg' or name == 'noscript' or name == 'aside' or name == 'template' -%}
+    {%- assign ignore_until = name | prepend: '/' -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- if closing == '' -%}
+    {%- if name == 'p' or name == 'h2' or name == 'h3' or name == 'h4' or tag == 'li' -%}
+      {%- assign closing = name | prepend: '/' -%}
+    {%- elsif name == 'button' and tag contains 'data-summary="' -%}
+      {%- assign closing = '/button' -%}
+      {%- assign summary = tag | split: 'data-summary="' | last | split: '"' | first -%}
+    {%- else -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign copy = '' -%}
+  {%- endif -%}
+  {%- if name == closing -%}
+    {%- assign copy = copy | strip -%}
+    {%- assign closing = '' -%}
+    {%- if copy == '' -%}{%- continue -%}{%- endif -%}
+    {%- unless name == '/li' and in_list -%}{{- nl -}}{%- endunless -%}
+    {{- nl -}}
+    {%- assign in_list = false -%}
+    {%- case name -%}
+      {%- when '/li' -%}- {{ copy }}{%- assign in_list = true -%}
+      {%- when '/p' -%}{{ copy }}
+      {%- when '/button' -%}**{{ copy }}** {{ summary }}
+      {%- when '/h2' -%}#### {{ copy }}
+      {%- else -%}**{{ copy }}**
+    {%- endcase -%}
+  {%- elsif token contains '>' -%}
+    {%- assign prefix = tag | append: '>' -%}
+    {%- assign text = token | remove_first: prefix -%}
+    {%- assign copy = copy | append: text -%}
+  {%- endif -%}
+{%- endfor -%}

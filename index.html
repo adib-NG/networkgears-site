@@ -11,6 +11,7 @@
   <meta property="og:url" content="https://networkgears.com/">
   <meta name="theme-color" content="#070B14">
   <link rel="canonical" href="https://networkgears.com/">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
   <meta property="og:image" content="https://networkgears.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://networkgears.com/og.png">
@@ -1074,10 +1075,10 @@
 
     <div class="seg" role="tablist" aria-label="Engagement models" id="seg">
       <div class="pill" aria-hidden="true"></div>
-      <button role="tab" aria-selected="true" data-m="0">Hourly consulting</button>
-      <button role="tab" aria-selected="false" data-m="1">Fixed-scope project</button>
-      <button role="tab" aria-selected="false" data-m="2">Managed services</button>
-      <button role="tab" aria-selected="false" data-m="3">Service package</button>
+      <button role="tab" aria-selected="true" data-m="0" data-summary="You bring the question, we bring an engineer. Troubleshooting, architecture review, vendor evaluation, or a few hours a week of senior backup for your in-house IT person.">Hourly consulting</button>
+      <button role="tab" aria-selected="false" data-m="1" data-summary="A new office, a migration, a Zero Trust rollout, a rack build. We write the scope, you approve it, and the price does not move unless the scope does.">Fixed-scope project</button>
+      <button role="tab" aria-selected="false" data-m="2" data-summary="We monitor, patch, and operate the environment we built, with named engineers who know your setup. You still get the documentation, so leaving is always an option.">Managed services</button>
+      <button role="tab" aria-selected="false" data-m="3" data-summary="A bundle of automation, infrastructure, and advisory hours each month, pointed at a roadmap we build together. For companies that are growing and want IT to stay ahead of it.">Service package</button>
     </div>
     <div class="model spot-b" id="model" role="tabpanel">
       <div id="model-main"></div>
@@ -1821,15 +1822,17 @@ ${text(64,footerY+78,'Network Gears · San Diego, California · Independent IT e
   (function () {
     const seg = $('#seg'), pill = $('.pill', seg), btns = $$('button', seg), main = $('#model-main'), side = $('#model-side');
     const models = [
-      { name: 'Hourly consulting', for: 'best for a specific problem or a second opinion', body: 'You bring the question, we bring an engineer. Troubleshooting, architecture review, vendor evaluation, or a few hours a week of senior backup for your in-house IT person.', starts: 'A 30-minute call to scope the question', includes: 'Senior engineer time, written findings, and recommendations', billing: 'Hourly, billed monthly, no minimum', timeline: 'Same week in most cases', phases: [['call', '30 min'], ['diagnose', 'hours'], ['fix or advise', 'days'], ['written notes', 'yours']] },
-      { name: 'Fixed-scope project', for: 'best for a defined outcome with a deadline', body: 'A new office, a migration, a Zero Trust rollout, a rack build. We write the scope, you approve it, and the price does not move unless the scope does.', starts: 'A discovery session and a written scope with milestones', includes: 'Design, build, validation, documentation, and handoff', billing: 'Fixed price, milestone based', timeline: 'Two weeks to three months, set in the scope', phases: [['discovery', 'week 1'], ['scope', 'signed'], ['build', 'milestones'], ['validate', 'tested'], ['handoff', 'runbooks']] },
-      { name: 'Managed services', for: 'best for teams that want us to keep running it', body: 'We monitor, patch, and operate the environment we built, with named engineers who know your setup. You still get the documentation, so leaving is always an option.', starts: 'An onboarding audit, then a monthly cadence', includes: 'Monitoring, patching, user support, quarterly review', billing: 'Flat monthly, per site or per user', timeline: 'Ongoing, 30-day notice either way', phases: [['audit', 'onboarding'], ['monitor', '24/7'], ['patch and support', 'monthly'], ['review', 'quarterly']] },
-      { name: 'Service package', for: 'best for predictable improvement at a predictable cost', body: 'A bundle of automation, infrastructure, and advisory hours each month, pointed at a roadmap we build together. For companies that are growing and want IT to stay ahead of it.', starts: 'A roadmap workshop and a prioritized backlog', includes: 'A fixed block of engineering hours, roadmap, and reporting', billing: 'Flat monthly retainer, hours roll within the quarter', timeline: 'Quarterly plans, reviewed each month', phases: [['workshop', 'kickoff'], ['roadmap', 'quarterly'], ['sprints', 'monthly'], ['report', 'monthly']] }
+      { for: 'best for a specific problem or a second opinion', starts: 'A 30-minute call to scope the question', includes: 'Senior engineer time, written findings, and recommendations', billing: 'Hourly, billed monthly, no minimum', timeline: 'Same week in most cases', phases: [['call', '30 min'], ['diagnose', 'hours'], ['fix or advise', 'days'], ['written notes', 'yours']] },
+      { for: 'best for a defined outcome with a deadline', starts: 'A discovery session and a written scope with milestones', includes: 'Design, build, validation, documentation, and handoff', billing: 'Fixed price, milestone based', timeline: 'Two weeks to three months, set in the scope', phases: [['discovery', 'week 1'], ['scope', 'signed'], ['build', 'milestones'], ['validate', 'tested'], ['handoff', 'runbooks']] },
+      { for: 'best for teams that want us to keep running it', starts: 'An onboarding audit, then a monthly cadence', includes: 'Monitoring, patching, user support, quarterly review', billing: 'Flat monthly, per site or per user', timeline: 'Ongoing, 30-day notice either way', phases: [['audit', 'onboarding'], ['monitor', '24/7'], ['patch and support', 'monthly'], ['review', 'quarterly']] },
+      { for: 'best for predictable improvement at a predictable cost', starts: 'A roadmap workshop and a prioritized backlog', includes: 'A fixed block of engineering hours, roadmap, and reporting', billing: 'Flat monthly retainer, hours roll within the quarter', timeline: 'Quarterly plans, reviewed each month', phases: [['workshop', 'kickoff'], ['roadmap', 'quarterly'], ['sprints', 'monthly'], ['report', 'monthly']] }
     ];
     function show(i) {
       btns.forEach((b, j) => b.setAttribute('aria-selected', i === j)); pill.style.transform = `translateX(calc(${i * 100}% + ${i * 6}px))`;
       const m = models[i];
-      main.innerHTML = `<div class="fade"><div class="for">${m.for}</div><h3>${m.name}</h3><p>${m.body}</p></div><div class="phases" aria-label="Phases">${m.phases.map((ph, k) => `<div class="phase" style="animation-delay:${k * 120 + 150}ms">${ph[0]}<small>${ph[1]}</small></div>`).join('')}</div>`;
+      main.innerHTML = `<div class="fade"><div class="for">${m.for}</div><h3></h3><p></p></div><div class="phases" aria-label="Phases">${m.phases.map((ph, k) => `<div class="phase" style="animation-delay:${k * 120 + 150}ms">${ph[0]}<small>${ph[1]}</small></div>`).join('')}</div>`;
+      $('h3', main).textContent = btns[i].textContent;
+      $('p', main).textContent = btns[i].dataset.summary;
       side.innerHTML = `<dl class="fade"><div><dt>how it starts</dt><dd>${m.starts}</dd></div><div><dt>what is included</dt><dd>${m.includes}</dd></div><div><dt>billing</dt><dd>${m.billing}</dd></div><div><dt>timeline</dt><dd>${m.timeline}</dd></div></dl>`;
       scramble($('.for', main));
     }
