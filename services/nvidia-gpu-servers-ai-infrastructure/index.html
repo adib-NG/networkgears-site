@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NVIDIA GPU servers and AI infrastructure | Network Gears</title>
-  <meta name="description" content="Plan NVIDIA GPU server procurement, fabric, storage, power and rack installation with Network Gears. Compare Dell PowerEdge and NVIDIA DGX requirements.">
+  <title>NVIDIA GB300 NVL72 and HGX B300 Servers | Network Gears</title>
+  <meta name="description" content="Compare NVIDIA GB300 NVL72 racks and Aivres HGX B300 10U servers. Request a quote for GPU systems, high-speed networking, rack integration and delivery.">
   <link rel="canonical" href="https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/">
   <link rel="describedby" type="text/plain" href="/llms.txt">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <meta property="og:title" content="NVIDIA GPU servers and AI infrastructure | Network Gears">
-  <meta property="og:description" content="Plan NVIDIA GPU server procurement, fabric, storage, power and rack installation with Network Gears. Compare Dell PowerEdge and NVIDIA DGX requirements.">
+  <meta property="og:title" content="NVIDIA GB300 NVL72 and HGX B300 Servers | Network Gears">
+  <meta property="og:description" content="Compare NVIDIA GB300 NVL72 racks and Aivres HGX B300 10U servers. Request a quote for GPU systems, high-speed networking, rack integration and delivery.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/">
   <meta property="og:image" content="https://networkgears.com/og.png">
@@ -27,9 +27,9 @@
     {
       "@type": "WebPage",
       "@id": "https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/#webpage",
-      "name": "NVIDIA GPU servers and AI infrastructure",
+      "name": "NVIDIA GB300 racks and HGX B300 servers",
       "url": "https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/",
-      "description": "Plan NVIDIA GPU server procurement, fabric, storage, power and rack installation with Network Gears. Compare Dell PowerEdge and NVIDIA DGX requirements.",
+      "description": "Compare NVIDIA GB300 NVL72 racks and Aivres HGX B300 10U servers. Request a quote for GPU systems, high-speed networking, rack integration and delivery.",
       "isPartOf": {
         "@id": "https://networkgears.com/#website"
       },
@@ -59,7 +59,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "NVIDIA GPU servers and AI infrastructure",
+          "name": "NVIDIA GB300 racks and HGX B300 servers",
           "item": "https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/"
         }
       ]
@@ -67,9 +67,9 @@
     {
       "@type": "Service",
       "@id": "https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/#service",
-      "name": "NVIDIA GPU servers and AI infrastructure",
-      "serviceType": "NVIDIA GPU servers and AI infrastructure",
-      "description": "Plan NVIDIA GPU server procurement, fabric, storage, power and rack installation with Network Gears. Compare Dell PowerEdge and NVIDIA DGX requirements.",
+      "name": "NVIDIA GB300 racks and HGX B300 servers",
+      "serviceType": "NVIDIA GB300 racks and HGX B300 servers",
+      "description": "Compare NVIDIA GB300 NVL72 racks and Aivres HGX B300 10U servers. Request a quote for GPU systems, high-speed networking, rack integration and delivery.",
       "url": "https://networkgears.com/services/nvidia-gpu-servers-ai-infrastructure/",
       "provider": {
         "@type": "Organization",
@@ -99,48 +99,59 @@
   <div class="hero">
     <div class="intro wrap">
       <div>
-        <div class="kicker">Compute / AI infrastructure</div>
-        <h1>NVIDIA GPU servers and <span>AI infrastructure</span></h1>
-        <p class="lead">Network Gears helps teams specify and source NVIDIA GPU servers, plan the network between nodes and prepare the data center for installation. We start with the workload and the limits of the room where the equipment will run.</p>
+        <div class="kicker">GPU servers / AI infrastructure</div>
+        <h1>NVIDIA GB300 racks and <span>HGX B300 servers</span></h1>
+        <p class="lead">Network Gears sources NVIDIA GPU systems for training and inference clusters. Compare a liquid-cooled GB300 NVL72 rack with an eight-GPU Aivres HGX B300 server, then request a quote with the switches, optics and installation your site needs.</p>
         <div class="actions">
-          <a href="#brief" class="button">Scope a GPU deployment <span class="arrow" aria-hidden="true">↓</span></a>
-          <a href="#details">View project details</a>
+          <a href="#brief" class="button">Request a GPU quote <span class="arrow" aria-hidden="true">↓</span></a>
+          <a href="#details">Compare configurations</a>
         </div>
       </div>
       <figure>
         <img src="/assets/guides/gpu.svg" width="540" height="380" alt="Illustrative server chassis with eight GPU positions, front ports and cooling vents.">
-        <figcaption>Compute / Accelerator layout</figcaption>
+        <figcaption>HGX B300 / Eight-GPU layout</figcaption>
       </figure>
     </div>
   </div>
-  <section class="section">
+  <section class="section" id="details" aria-labelledby="platforms">
     <div class="wrap">
-      <h2>Choose a system the site can run</h2>
-      <div class="steps">
+      <div class="kicker">Blackwell Ultra</div>
+      <h2 id="platforms">Compare GPU configurations</h2>
+      <div class="gpu-options">
         <article>
-          <div class="num" aria-hidden="true">01</div>
-          <h3>Workload and memory</h3>
-          <p>Describe the model, precision, batch size and target throughput or latency. A single-node inference service and a distributed training job can require different GPU memory, interconnects and storage bandwidth.</p>
+          <div class="eyeline">Liquid-cooled rack</div>
+          <h3><a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/">NVIDIA GB300 NVL72</a></h3>
+          <p>For workloads that span a full rack, NVLink connects 72 Blackwell Ultra GPUs in a single domain. We review facility power, liquid cooling connections and the network between racks before specifying the build.</p>
+          <ul>
+            <li>72 NVIDIA Blackwell Ultra GPUs and 36 Grace CPUs</li>
+            <li>18 compute trays and 9 NVLink switch trays</li>
+            <li>20 TB of GPU memory and 130 TB/s of aggregate NVLink bandwidth</li>
+            <li>ConnectX-8 SuperNICs for scale-out networking</li>
+          </ul>
+          <a href="mailto:hello@networkgears.com?subject=Quote%20request%20for%20NVIDIA%20GB300%20NVL72">Request GB300 rack pricing <span aria-hidden="true">↗</span></a>
         </article>
         <article>
-          <div class="num" aria-hidden="true">02</div>
-          <h3>Fabric and storage</h3>
-          <p>Map GPU traffic, storage access and management to separate interfaces where appropriate. Specify Ethernet or InfiniBand, adapter speeds, switch ports, transceivers and the cable distance to each rack.</p>
-        </article>
-        <article>
-          <div class="num" aria-hidden="true">03</div>
-          <h3>Facility limits</h3>
-          <p>Check rack depth, rail kit, system weight, input power, cooling method and airflow against the site’s specifications. Ask the facility to confirm the capacity available with one power feed unavailable.</p>
+          <div class="eyeline">10U modular server</div>
+          <h3>Aivres NVIDIA HGX B300</h3>
+          <p>For clusters that grow eight GPUs at a time, this configuration pairs a 2U KR2290-X3 host with an 8U KR8088-B3 GPU enclosure. We match the server ports to your existing fabric or quote new leaf switches and optics.</p>
+          <ul>
+            <li>8 NVIDIA B300 GPUs connected by NVLink and NVSwitch</li>
+            <li>2 Intel Xeon 6776P processors and 4 TB DDR5 memory</li>
+            <li>8 NVMe drives at 3.84 TB each, 30.72 TB raw storage</li>
+            <li>16 × 400G QSFP ports and an NVIDIA BlueField-3 DPU</li>
+          </ul>
+          <a href="mailto:hello@networkgears.com?subject=Quote%20request%20for%20Aivres%20HGX%20B300%2010U">Request HGX B300 server pricing <span aria-hidden="true">↗</span></a>
         </article>
       </div>
+      <p class="config-note">These are reference configurations. We confirm the exact components, availability, warranty and delivery date for your destination in the quote.</p>
     </div>
   </section>
-  <section class="section paper" id="details">
+  <section class="section paper">
     <div class="wrap split">
       <header>
-        <div class="kicker">Platform comparison</div>
-        <h2>Three starting points for a quote</h2>
-        <p>These are example configurations to evaluate. A written quote identifies the exact build, supply channel, lead time and support coverage for the destination.</p>
+        <div class="kicker">Other platforms</div>
+        <h2>Dell PowerEdge and NVIDIA DGX</h2>
+        <p>Expanding an existing cluster? We can match your current server platform, GPU type, network interfaces and support requirements.</p>
       </header>
       <div class="rows">
         <article>
@@ -168,7 +179,7 @@
         </article>
         <article>
           <h3>Can one proposal cover the servers and network?</h3>
-          <p>Yes. Include the compute nodes, <a href="/services/enterprise-switch-procurement/">fabric switches</a>, optics, storage, rails and power cables in one bill of materials. We can separate equipment costs from freight, installation and commissioning.</p>
+          <p>Yes. We can quote the compute nodes, <a href="/services/enterprise-switch-procurement/#details">800G or 1.6T switches</a>, <a href="/services/optical-transceivers-100g-400g-800g/">optical transceivers</a>, storage and rack hardware together. We separate equipment costs from freight, installation and commissioning.</p>
         </article>
         <article>
           <h3>How do we decide when the cluster is ready?</h3>
@@ -181,18 +192,18 @@
     <div class="wrap split">
       <header>
         <div class="kicker">Project brief</div>
-        <h2>Scope a GPU deployment</h2>
-        <p>Email <a href="mailto:hello@networkgears.com">hello@networkgears.com</a> with what you know so far. Leave open items for the first conversation.</p>
+        <h2>Request a GPU quote</h2>
+        <p>Send your target rack or server configuration. We can also start with your workload and facility limits. Email <a href="mailto:hello@networkgears.com">hello@networkgears.com</a>.</p>
       </header>
       <div>
         <ul>
-          <li>Training or inference workload, model size, memory needs and performance target</li>
-          <li>Preferred platform, GPU type, node count and acceptable substitutions</li>
-          <li>Network, storage, rack dimensions, power and cooling constraints</li>
-          <li>Destination, target installation week, warranty and acceptance requirements</li>
+          <li>Preferred platform, such as GB300 NVL72 or Aivres HGX B300, and rack or server count</li>
+          <li>Training or inference workload, memory requirements and storage capacity</li>
+          <li>Ethernet or InfiniBand fabric, port speeds, available power and cooling</li>
+          <li>Destination, installation window, warranty and acceptance requirements</li>
         </ul>
         <div class="actions">
-          <a class="button" href="mailto:hello@networkgears.com?subject=Scope%20a%20GPU%20deployment%20%7C%20Network%20Gears&amp;body=Hi%20Network%20Gears%2C%0D%0A%0D%0APlease%20use%20the%20following%20details%20for%20my%20project.%0D%0A%0D%0ATraining%20or%20inference%20workload%2C%20model%20size%2C%20memory%20needs%20and%20performance%20target%0D%0A%0D%0APreferred%20platform%2C%20GPU%20type%2C%20node%20count%20and%20acceptable%20substitutions%0D%0A%0D%0ANetwork%2C%20storage%2C%20rack%20dimensions%2C%20power%20and%20cooling%20constraints%0D%0A%0D%0ADestination%2C%20target%20installation%20week%2C%20warranty%20and%20acceptance%20requirements%0D%0A%0D%0AThank%20you.">Open email draft <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href="mailto:hello@networkgears.com?subject=Request%20a%20GPU%20quote%20%7C%20Network%20Gears&amp;body=Hi%20Network%20Gears%2C%0D%0A%0D%0APlease%20quote%20the%20following%20GPU%20deployment.%0D%0A%0D%0APreferred%20platform%2C%20such%20as%20GB300%20NVL72%20or%20Aivres%20HGX%20B300%2C%20and%20rack%20or%20server%20count%0D%0A%0D%0ATraining%20or%20inference%20workload%2C%20memory%20requirements%20and%20storage%20capacity%0D%0A%0D%0AEthernet%20or%20InfiniBand%20fabric%2C%20port%20speeds%2C%20available%20power%20and%20cooling%0D%0A%0D%0ADestination%2C%20installation%20window%2C%20warranty%20and%20acceptance%20requirements%0D%0A%0D%0AThank%20you.">Open email draft <span class="arrow" aria-hidden="true">↗</span></a>
           <button type="button" class="copy" hidden>Copy brief</button>
         </div>
         <div class="status" role="status"></div>

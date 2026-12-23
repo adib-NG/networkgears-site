@@ -64,12 +64,7 @@ figcaption { text-align: center; color: #abc8d9; font-size: 11px; padding-block:
 .paper { background: #eaf1f5; color: #102335; --text: #102335; --copy: #3c5263; --line: #becfd8; --mint: #066473; }
 .paper a { font-weight: 500; }
 .paper .kicker { font-weight: 600; }
-.calc { margin-top: 24px; padding: 23px; border: 1px solid #a7c0cc; background: #f7fbfc; border-radius: 13px; color-scheme: light; }
-.calc[hidden], [hidden] { display: none; }
-.calc label { display: inline-grid; gap: 6px; max-width: 100%; font-size: 14px; margin: 0 24px 12px 0; }
-.calc input { font: inherit; color: #102335; padding: 9px 12px; border-radius: 6px; border: 1px solid #8199a7; width: 9em; background: white; }
-.calc output { display: block; margin-top: 9px; font: 600 1.15rem/1.5 Sora, system-ui, sans-serif; color: var(--mint); }
-.calc small { display: block; margin-top: 6px; color: var(--copy); }
+[hidden] { display: none; }
 .brief { background: linear-gradient(125deg,#142937,#0c1727 70%); }
 .brief ul { padding: 0; list-style: none; margin-bottom: 26px; }
 .brief li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px; }
@@ -111,3 +106,37 @@ figcaption { text-align: center; color: #abc8d9; font-size: 11px; padding-block:
   .steps h3 { margin-top: 12px; }
   .signoff { display: grid; }
 }
+
+/* Switch comparison. Keep each manufacturer's two speed options together on narrow screens. */
+.catalog-intro { max-width: 80ch; margin: 20px 0 36px; }
+.switch-list { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.switch-list th, .switch-list td { text-align: left; vertical-align: top; padding: 18px 24px 18px 0; border-bottom: 1px solid var(--line); }
+.switch-list th:first-child { width: 21%; }
+.switch-list :is(th,td):last-child { padding-right: 0; }
+.switch-list thead th { border-bottom: 2px solid var(--mint); color: var(--mint); font: 500 .84rem/1.5 var(--mono); }
+.switch-list th p { color: var(--text); font-weight: 600; }
+.switch-list td p, .catalog-notes p { font-size: .94rem; line-height: 1.65; }
+.switch-list .rate { display: none; }
+.catalog-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; margin-top: 44px; }
+.catalog-notes h3 { font-size: 1.1rem; margin-bottom: 10px; }
+@media (max-width: 820px) {
+  .switch-list, .switch-list tbody, .switch-list tr, .switch-list th, .switch-list td { display: block; }
+  .switch-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .switch-list tr { border-top: 1px solid var(--line); padding: 20px 0; }
+  .switch-list th, .switch-list td { padding: 0; border: 0; }
+  .switch-list th:first-child { width: auto; }
+  .switch-list td p { margin-top: 9px; display: grid; grid-template-columns: 3.4rem 1fr; }
+  .switch-list .rate { display: block; font: 500 .85rem/1.8 var(--mono); color: var(--mint); }
+  .catalog-notes { grid-template-columns: 1fr; gap: 24px; border-top: 1px solid var(--line); margin-top: 0; padding-top: 30px; }
+}
+
+/* GPU platform comparison */
+.gpu-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 74px); margin-top: 38px; }
+.gpu-options article { display: flex; flex-direction: column; align-items: flex-start; padding-top: 24px; border-top: 1px solid #3f586a; }
+.gpu-options h3 { margin: 12px 0; font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.gpu-options h3 a { color: inherit; text-decoration-color: #49677a; }
+.gpu-options ul { width: 100%; padding: 0; margin: 24px 0; list-style: none; }
+.gpu-options li { color: var(--text); font-size: .94rem; padding-block: 10px; border-top: 1px solid var(--line); }
+.gpu-options article > a { margin-top: auto; font-size: .95rem; }
+.config-note { margin-top: 32px; color: var(--muted); font-size: .88rem; }
+@media (max-width: 820px) { .gpu-options { grid-template-columns: 1fr; } }

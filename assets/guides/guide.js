@@ -15,22 +15,4 @@
       }
     });
   }
-
-  const calc = document.querySelector('.calc');
-  if (!calc) return;
-  const [links, spares] = calc.querySelectorAll('input');
-  const result = calc.querySelector('output');
-  function count() {
-    if (![links, spares].every(input => input.checkValidity())) {
-      result.textContent = 'Enter 1 to 100,000 links and 0 to 100,000 spare modules, in whole numbers.';
-      return;
-    }
-    const working = links.valueAsNumber * 2;
-    const extra = spares.valueAsNumber;
-    result.textContent = (working + extra).toLocaleString('en-US') + ' modules total (' +
-      working.toLocaleString('en-US') + ' installed, ' + extra.toLocaleString('en-US') + ' spare)';
-  }
-  calc.addEventListener('input', count);
-  count();
-  calc.hidden = false;
 })();
