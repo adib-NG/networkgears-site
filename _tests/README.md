@@ -23,7 +23,7 @@ python3 _tests/check_guides.py
 node _tests/check_guides.cjs
 ```
 
-The Python check covers static page links, fragment targets, robots permissions, structured data, local assets and email drafts. The JavaScript check covers the email brief, the optional clipboard button and its fallback. Run the Jekyll and text reference checks above for sitemap and generated text coverage. The live test checks the published revision after deployment. Search engine indexing must be checked separately in a verified webmaster account.
+The Python check covers static links, fragment targets, homepage tab and panel pairs, robots permissions, structured data and local assets. It also verifies that email links use the company address and that each project draft includes the fields displayed on its page. The JavaScript check covers the email brief, the optional clipboard button and its fallback. Run the Jekyll and text reference checks above for sitemap and generated text coverage. The live test checks the published revision after deployment. Search engine indexing must be checked separately in a verified webmaster account.
 
 ## Published page checks and indexing notifications
 

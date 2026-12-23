@@ -140,3 +140,19 @@ figcaption { text-align: center; color: #abc8d9; font-size: 11px; padding-block:
 .gpu-options article > a { margin-top: auto; font-size: .95rem; }
 .config-note { margin-top: 32px; color: var(--muted); font-size: .88rem; }
 @media (max-width: 820px) { .gpu-options { grid-template-columns: 1fr; } }
+
+/* The project figures link directly to the corresponding case studies. */
+.results { width: 100%; max-width: 510px; justify-self: center; border-block: 1px solid #49707d; }
+.results a { display: grid; grid-template-columns: minmax(7.4rem, 35%) 1fr auto; align-items: center; gap: 20px; padding: 27px 6px; text-decoration: none; }
+.results a + a { border-top: 1px solid var(--line); }
+.results strong { color: var(--mint); font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1.2 var(--mono); letter-spacing: -.05em; }
+.results span:first-of-type { color: var(--text); font-size: .96rem; line-height: 1.6; }
+.results a:hover span:first-of-type, .results a:focus-visible span:first-of-type { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 960px) {
+  .results { max-width: 700px; justify-self: start; }
+}
+@media (max-width: 520px) {
+  .results a { grid-template-columns: 5.9rem 1fr auto; gap: 10px; padding: 19px 0; }
+  .results strong { font-size: 1.13rem; }
+  .results span:first-of-type { font-size: .86rem; }
+}

@@ -23,6 +23,10 @@ class Page(HTMLParser):
         self.descriptions = []
         self.assets = []
         self.headings = 0
+        self.in_brief = False
+        self.brief_fields = []
+        self.tabs = {}
+        self.panels = {}
         self.in_head = False
         self.graph = []
         self.capture = None
@@ -33,6 +37,12 @@ class Page(HTMLParser):
         attrs = dict(pairs)
         if tag == "head":
             self.in_head = True
+        if tag == "section" and attrs.get("id") == "brief":
+            self.in_brief = True
+        if attrs.get("role") == "tab" and attrs.get("aria-controls"):
+            self.tabs[attrs["id"]] = (attrs["aria-controls"], attrs.get("aria-selected") == "true")
+        if attrs.get("role") == "tabpanel" and attrs.get("aria-labelledby"):
+            self.panels[attrs["id"]] = (attrs["aria-labelledby"], "on" in attrs.get("class", "").split())
         if attrs.get("id"):
             assert attrs["id"] not in self.ids, (self.route, attrs["id"])
             self.ids.add(attrs["id"])
@@ -52,7 +62,8 @@ class Page(HTMLParser):
             self.descriptions.append(attrs["content"])
         if tag == "meta" and attrs.get("name") == "robots":
             assert "noindex" not in attrs.get("content", "").lower()
-        if (tag == "title" and self.in_head) or (tag == "script" and attrs.get("type") == "application/ld+json"):
+        if ((tag == "title" and self.in_head) or (tag == "li" and self.in_brief)
+                or (tag == "script" and attrs.get("type") == "application/ld+json")):
             self.capture = tag
             self.buffer = ""
 
@@ -63,10 +74,14 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "head":
             self.in_head = False
+        if tag == "section":
+            self.in_brief = False
         if tag != self.capture:
             return
         if tag == "title":
             self.titles.append(self.buffer.strip())
+        elif tag == "li":
+            self.brief_fields.append(self.buffer.strip())
         else:
             schema = json.loads(self.buffer)
             assert schema["@context"] == "https://schema.org"
@@ -78,6 +93,10 @@ def check():
     sources = [ROOT / "index.html", *sorted((ROOT / "services").glob("*/index.html"))]
     pages = {obj.route: obj for obj in map(Page, sources)}
     home = pages["/"]
+    assert home.tabs and sum(selected for _, selected in home.tabs.values()) == 1
+    assert len(home.tabs) == len(home.panels)
+    for tab, (panel, selected) in home.tabs.items():
+        assert home.panels[panel] == (tab, selected), tab
     robots = RobotFileParser()
     robots.parse((ROOT / "robots.txt").read_text().splitlines())
     assert BASE + "/sitemap.xml" in robots.site_maps()
@@ -105,6 +124,8 @@ def check():
                 assert graph["Service"]["@id"] == doc["mainEntity"]["@id"]
         for href in page.hrefs:
             dest = urlsplit(urljoin(url, href))
+            if dest.scheme == "mailto":
+                assert dest.path == org["email"], route
             if dest.netloc == HOST:
                 assert dest.path in pages, (route, href)
                 if dest.fragment:
@@ -119,6 +140,9 @@ def check():
             assert (draft.scheme, draft.path) == ("mailto", org["email"])
             params = parse_qs(draft.query)
             assert params["subject"][0] and len(params["body"][0].split("\r\n\r\n")) >= 6
+            assert page.brief_fields and all(
+                field and field in params["body"][0] for field in page.brief_fields
+            ), route
             briefs += 1
     for field in ("titles", "descriptions"):
         values = {getattr(page, field)[0] for page in pages.values()}
