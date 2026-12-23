@@ -1,0 +1,36 @@
+name: Check published pages and notify IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - services/**/index.html
+      - indexnow.txt
+      - robots.txt
+      - sitemap.xml
+      - llms*.txt
+      - _includes/llms*.liquid
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'adib-NG/networkgears-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check source and guide behavior
+        run: |
+          python3 _tests/check_guides.py
+          node _tests/check_guides.cjs
+          python3 _tests/test_discovery.py
+      - name: Verify the published revision and submit changed URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 _tests/discovery.py

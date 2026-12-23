@@ -24,3 +24,9 @@ node _tests/check_guides.cjs
 ```
 
 The Python check covers static page links, fragment targets, robots permissions, structured data, local assets and email drafts. The JavaScript check covers the optics count and optional clipboard button. Run the Jekyll and text reference checks above for sitemap and generated text coverage. The live test checks the published revision after deployment. Search engine indexing must be checked separately in a verified webmaster account.
+
+## Published page checks and indexing notifications
+
+On a relevant push to main, the site discovery workflow runs the static checks and waits for the matching Pages release. It verifies the live sitemap, robots policy, public ownership file and both text references. A failed check stops notification. It sends only changed, published HTML URLs to [IndexNow](https://www.indexnow.org/documentation). The first deployment of the public `indexnow.txt` ownership file submits all current homepage and guide URLs. No account tokens are used. The file is public by design. Leave it unchanged between releases.
+
+Run `python3 _tests/test_discovery.py` for the offline tests. Check the release log for the real submission response. HTTP 202 indicates pending verification. Acceptance does not establish indexing or placement. The site deploys independently of these checks.
