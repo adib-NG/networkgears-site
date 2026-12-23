@@ -1,0 +1,107 @@
+# Network Gears
+
+> Network Gears is an IT infrastructure consultancy based in San Diego, California. We design, build, and document business IT systems so your team can operate them after handoff. We also offer ongoing management.
+
+The [Network Gears](https://networkgears.com/) team has 20+ years of infrastructure experience. We've supported 80+ businesses and delivered projects in over 45 countries.
+
+## Start with an infrastructure review
+
+Email hello@networkgears.com to request a [free 30-minute review](https://networkgears.com/#contact). An engineer reviews your setup, explains what works and where it could fail, and sends you a prioritized list of recommendations. You keep the list whether or not you hire us.
+
+## Project guides
+
+### [IT infrastructure consulting in San Diego](https://networkgears.com/services/san-diego-it-infrastructure-consulting/)
+
+We help businesses open offices, connect multiple locations, replace aging equipment, and simplify systems that grew without a common plan.
+
+1. Map sites, carriers, networks, applications, and dependencies. Identify what can stay and what needs to change.
+2. Design network segments, remote access, Wi-Fi, and redundancy around business needs. Agree on tests and a rollback plan before moving production traffic.
+3. Validate the installation and hand over a diagram of the finished system, configuration and access notes, a test checklist, and an operating runbook.
+
+**Do we need an ongoing managed IT contract?**
+
+No. We can agree on scope and ownership up front and finish the project by handing it over to your internal team.
+
+**What should we have ready for an initial review?**
+
+Tell us how many people and locations you support, what needs to change, and when. Include any vendor requirements. You can start without a diagram.
+
+### [Identity and single sign-on migration](https://networkgears.com/services/identity-and-sso-migration/)
+
+We help teams consolidate directories, replace identity providers, and make onboarding and offboarding consistent. Projects can involve Okta, Microsoft Entra ID, JumpCloud, and Google Workspace.
+
+1. Inventory applications, owners, sign-in methods, provisioning, and exceptions. Flag applications that require vendor coordination or a separate cutover.
+2. Run a pilot with representative users and applications. Check single sign-on (SSO), multi-factor authentication (MFA), and provisioning. Agree on how to restore access if a cutover fails.
+3. Migrate in waves. Hand over the application inventory, role and group mappings, operating runbook, and any exceptions that still need an owner.
+
+**Can you help move from Okta to Microsoft Entra ID?**
+
+Yes. We scope the migration around your applications, provisioning setup, and licensing.
+
+**Do we have to move every app on the same day?**
+
+No. A pilot followed by migration waves lets teams test access before moving more users. Applications with special requirements can follow their own schedule.
+
+### [Data center deployment and enterprise hardware sourcing](https://networkgears.com/services/data-center-deployment-and-hardware-sourcing/)
+
+We source and install servers, storage, networking equipment, and GPU systems for on-premises, colocation, and hybrid environments. Typical projects include new racks, hardware refreshes, and deployments at colocation facilities.
+
+1. Define the workload, capacity, lead time, and site constraints. Check the bill of materials against rack space, power draw, switching, and uplinks before ordering.
+2. Review availability and substitutions. Coordinate receiving, installation, and handoffs with the customer, vendors, and facility.
+3. Test the installation against agreed acceptance criteria. Document the equipment inventory, rack layout, connections, and operating procedures.
+
+**Can you help with hardware sourcing and the installation?**
+
+Yes. We can handle sourcing through deployment or take on only the part your team needs.
+
+**What affects a quote or lead time?**
+
+Equipment configuration, availability, delivery location, facility access, and on-site work all affect the estimate. Share your target date and any required models early.
+
+## [Infrastructure services](https://networkgears.com/#stack)
+
+### Identity and access
+
+We connect applications, VPNs, and workstations to an identity provider. Role-based groups control access and device policies. Automated workflows update permissions when people join, change roles, or leave.
+
+### Network design
+
+We design segmented networks with documented VLANs and firewall rules. We connect remote users and sites over mesh VPNs and can configure automatic failover between internet carriers.
+
+### Compute and storage
+
+We size servers, storage, racks, and power for growth and availability. Projects include GPU systems for AI and media workloads, colocation buildouts, labeled racks, and backup testing with documented restore procedures.
+
+### Cloud and migration
+
+We assess workloads individually, model costs, and plan migrations to AWS or Google Cloud. We document the cutover, use infrastructure as code to reproduce environments, and review ongoing costs.
+
+### Devices and endpoints
+
+We set up zero-touch enrollment for Mac, Windows, and mobile devices. Policies manage disk encryption, operating system updates, application deployment, and remote lock or wipe.
+
+### Security and compliance
+
+We design for least privilege, MFA, and encrypted endpoints. We set up secrets management, centralized logs, alerts, and response procedures. We help teams gather evidence for SOC 2, HIPAA, and cyber-insurance questionnaires.
+
+### Automation and operations
+
+We set monitoring thresholds with your team, automate tasks such as onboarding, patching, and reporting, and provide network diagrams, validated configurations, and runbooks.
+
+## [Where we work](https://networkgears.com/#global)
+
+From San Diego, we coordinate multi-site rollouts across offices, data centers, and remote locations. We handle hardware procurement, shipping, and customs clearance. We adapt a common design to regional requirements and plan for continuity across sites.
+
+## [How we work](https://networkgears.com/#how)
+
+- **Hourly consulting** suits a specific problem, architecture review, vendor evaluation, or second opinion. An engineer provides written findings and recommendations.
+- **Fixed-scope projects** suit a defined outcome such as an office opening, migration, or rack build. We agree on scope and milestones, then design, build, test, document, and hand over the system.
+- **Managed services** cover ongoing monitoring, patching, user support, and periodic reviews for teams that want us to operate the environment.
+- **Service packages** provide a monthly block of engineering and advisory time for a shared roadmap of improvements.
+
+As part of [our handoff process](https://networkgears.com/#why), the engineer who designed and built the system walks your team through the documentation and operating procedures.
+
+## Planning tools
+
+- [Sketch your environment](https://networkgears.com/#sketch) uses your site count, headcount, device mix, and workload requirements to show a proposed architecture and recommendations. Download the blueprint as an SVG or email the sketch to Network Gears before a review.
+- [The resilience lab](https://networkgears.com/#resilience) simulates a primary internet connection failing with and without a backup link. Actual recovery depends on carrier diversity, health checks, routing, and application sessions.
