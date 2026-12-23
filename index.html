@@ -3,15 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Network Gears | IT infrastructure your team can run</title>
-  <meta name="description" content="Network Gears designs, builds, and hands off the identity, network, cloud, and endpoint systems your business runs on. Secured by default, documented so your team owns it. Southern California, delivered worldwide.">
-  <meta property="og:title" content="Network Gears | IT infrastructure your team can run">
-  <meta property="og:description" content="Identity, network, cloud, and endpoint infrastructure. Built once, documented, handed off.">
+  <title>Network Gears | San Diego IT Infrastructure &amp; Hardware Procurement</title>
+  <meta name="description" content="Network Gears helps San Diego teams deploy enterprise networks, source GPU servers and optics, migrate identity providers and deliver hardware worldwide.">
+  <meta property="og:title" content="Network Gears | San Diego IT Infrastructure &amp; Hardware Procurement">
+  <meta property="og:description" content="Network Gears helps San Diego teams deploy enterprise networks, source GPU servers and optics, migrate identity providers and deliver hardware worldwide.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://networkgears.com/">
   <meta name="theme-color" content="#070B14">
   <link rel="canonical" href="https://networkgears.com/">
   <link rel="describedby" type="text/plain" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://networkgears.com/#organization",
+        "name": "Network Gears",
+        "legalName": "Network Gears LLC",
+        "url": "https://networkgears.com/",
+        "email": "hello@networkgears.com",
+        "description": "IT infrastructure consulting, enterprise network deployment, hardware procurement, data center integration and identity migration.",
+        "areaServed": [{"@type": "City", "name": "San Diego, California"}, "Worldwide"],
+        "sameAs": [
+          "https://www.linkedin.com/company/network-gears",
+          "https://www.crunchbase.com/organization/network-gears"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://networkgears.com/#website",
+        "name": "Network Gears",
+        "url": "https://networkgears.com/",
+        "publisher": {"@id": "https://networkgears.com/#organization"}
+      }
+    ]
+  }
+  </script>
   <meta property="og:image" content="https://networkgears.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://networkgears.com/og.png">
@@ -427,12 +457,15 @@
       .sk { grid-template-columns: 1fr; }
       .sk-board { position: static; order: -1; }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 1040px) {
       .links { display: none; }
       .links.open { display: flex; position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 12px var(--gutter) 20px; background: rgba(7,11,20,0.97); border-bottom: 1px solid var(--line); }
       .links.open a { padding: 14px 12px; font-size: 16px; }
       .links.open a.cta { margin: 8px 0 0; text-align: center; }
       .burger { display: inline-flex; }
+      .links.open { max-height:calc(100svh - 96px); overflow:auto; }
+    }
+    @media (max-width: 820px) {
       .stack { grid-template-columns: 1fr; grid-template-rows: none; }
       .stack-head { grid-template-columns: 1fr; }
       .stack-hint { display: none; }
@@ -685,6 +718,22 @@
     .bp-download-status { padding:12px 24px; color:#a2b6c8; font-size:12px; }
     @media(max-width:600px) { #bp-dialog { width:calc(100vw - 16px); max-height:94svh; border-radius:14px; } .bp-toolbar { padding:16px; align-items:start; flex-wrap:wrap; gap:12px; } .bp-toolbar h2 { font-size:18px; } .bp-actions { width:100%; justify-content:space-between; } .bp-actions .btn { flex:1; justify-content:center; } .bp-sheet { padding:12px; } .bp-offer { grid-template-columns:32px 1fr; gap:12px; } .bp-mark { width:32px; height:42px; font-size:10px; } }
   </style>
+  <noscript>
+    <style>
+      .wipe, .rise, .kicker { clip-path:none; opacity:1; transform:none; }
+      #hero { min-height:auto; padding-bottom:50px; }
+      .hero-hint, .term-dock, .burger, .rail, #sketch, [href="#sketch"], .flip-head,
+      #stack-hint, #stack-ui .layer, .slabs, .globe-wrap, .route, #lab, #model, #seg .pill { display:none; }
+      #stack-ui, #seg, .globe-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+      #stack-ui .detail { display:block; grid-area:auto; position:static; opacity:1; visibility:visible; transform:none; min-height:0; }
+      .flip-row, .flip-in { height:auto; cursor:default; }
+      .flip-in .face { position:relative; transform:none; padding-block:14px; }
+      #seg { background:none; padding:0; }
+      #seg button { white-space:normal; text-align:left; color:var(--white); padding:0; cursor:default; }
+      #seg button::after { display:block; content:attr(data-summary); color:var(--fog); margin-top:6px; font-size:15px; }
+      @media(max-width:1000px) { #nav .links { display:none; } }
+    </style>
+  </noscript>
 </head>
 <body>
 
@@ -726,6 +775,7 @@
       <li><a href="#global">Where we work</a></li>
       <li><a href="#why">Why us</a></li>
       <li><a href="#how">How we work</a></li>
+      <li><a href="#services">Project guides</a></li>
       <li><a href="mailto:hello@networkgears.com?subject=Free%20infrastructure%20review" class="cta">Book a review</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">
@@ -746,7 +796,7 @@
     <div class="hero-copy">
       <div class="hero-eyebrow">Independent IT expertise / San Diego + worldwide</div>
       <h1>Infrastructure <span class="u">your team</span> can run without us.</h1>
-      <p>Network Gears designs, builds, and hands off the identity, network, cloud, and endpoint systems your business depends on. Secured by default. Documented so your people own it.</p>
+      <p>Network Gears deploys enterprise networks, sources GPU servers, switches and optics, and migrates identity providers. Our San Diego team documents each system so your people can run it.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid mag" href="mailto:hello@networkgears.com?subject=Free%20infrastructure%20review">
           Book a free review
@@ -755,6 +805,7 @@
         <a class="btn btn-line mag" href="#sketch">Explore your setup <span aria-hidden="true">↗</span></a>
       </div>
       <small class="hero-note">30 minutes with an engineer. A clear next step, yours to keep.</small>
+      <noscript><a class="btn btn-line" href="#services">Browse project guides</a></noscript>
       <div class="proof" aria-label="Experience">
         <div><b data-count="20" data-suffix="+">20+</b><span>years in infrastructure</span></div>
         <div><b data-count="80" data-suffix="+">80+</b><span>businesses supported</span></div>
@@ -1128,6 +1179,7 @@
       <li><a href="#global">Where we work</a></li>
       <li><a href="#why">Why us</a></li>
       <li><a href="#how">How we work</a></li>
+      <li><a href="#services">Project guides</a></li>
       <li><a href="mailto:hello@networkgears.com">hello@networkgears.com</a></li>
     </ul>
     <span>&copy; 2026 Network Gears. San Diego, California.</span>
@@ -1171,7 +1223,7 @@
     // active section: nav + rail
     const navLinks = $$('#links a[href^="#"]'), railLinks = $$('.rail a');
     const io = new IntersectionObserver(en => en.forEach(e => { if (!e.isIntersecting) return; const id = '#' + e.target.id; navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === id)); railLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === id || (id === '#hero' && a.getAttribute('href') === '#top'))); }), { rootMargin: '-40% 0px -55% 0px' });
-    ['hero', 'stack', 'sketch', 'resilience', 'global', 'why', 'how', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+    ['hero', 'stack', 'sketch', 'resilience', 'global', 'why', 'how', 'services', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
   })();
 
   /* ---------- CURSOR GLOW (native cursor stays visible) ---------- */

@@ -1,7 +1,19 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://networkgears.com/</loc><lastmod>2026-10-28</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://networkgears.com/services/san-diego-it-infrastructure-consulting/</loc></url>
-  <url><loc>https://networkgears.com/services/identity-and-sso-migration/</loc></url>
-  <url><loc>https://networkgears.com/services/data-center-deployment-and-hardware-sourcing/</loc></url>
+{%- capture domain -%}{% include_relative CNAME %}{%- endcapture -%}
+{%- assign origin = domain | strip | prepend: 'https://' -%}
+{%- assign files = site.static_files | sort: 'path' -%}
+{%- for item in files -%}
+  {%- if item.extname != '.html' or item.name == '404.html' or item.path contains ' ' -%}{%- continue -%}{%- endif -%}
+  {%- assign route = item.path | prepend: '/' | replace_first: '//', '/' -%}
+  {%- assign source_path = route | remove_first: '/' -%}
+  {%- capture source -%}{% include_relative {{ source_path }} %}{%- endcapture -%}
+  {%- assign head = source | split: '</head>' | first | downcase -%}
+  {%- if head contains 'noindex' -%}{%- continue -%}{%- endif -%}
+  {%- if item.name == 'index.html' -%}{%- assign route = route | replace: '/index.html', '/' -%}{%- endif %}
+  <url><loc>{{ origin }}{{ route | escape }}</loc></url>
+{%- endfor %}
 </urlset>

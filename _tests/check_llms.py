@@ -17,9 +17,17 @@ def plain(text):
     return " ".join(unescape(re.sub(r"<[^>]+>", "", text)).replace("\u2011", "-").split())
 
 
-def validate(index, full, revision=None):
+def validate(index, full, sitemap, revision=None):
     home = (ROOT / "index.html").read_text()
-    pages = {loc.text for loc in ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")}
+    urls = [loc.text for loc in ElementTree.fromstring(sitemap).findall(".//{*}loc")]
+    pages = set(urls)
+    assert len(pages) == len(urls) and ORIGIN + "/" in pages, "Missing home or duplicate URL"
+    for page in (ROOT / "services").glob("*/index.html"):
+        url = f"{ORIGIN}/{page.parent.relative_to(ROOT)}/"
+        public = "noindex" not in page.read_text().partition("</head>")[0].lower()
+        assert (url in pages) == public, url
+    assert ORIGIN + "/404.html" not in pages
+    assert f"Sitemap: {ORIGIN}/sitemap.xml" in (ROOT / "robots.txt").read_text()
     versions = []
     for data in (index, full):
         assert data.startswith("# Network Gears\n\n> "), "Missing title or summary"
@@ -66,13 +74,15 @@ def main():
     parser.add_argument("--live", action="store_true", help="Check the live site against HEAD")
     parser.add_argument("--directory", type=Path, default=ROOT / "_site")
     args = parser.parse_args()
-    names = ("llms.txt", "llms-full.txt")
+    names = ("llms.txt", "llms-full.txt", "sitemap.xml")
     if args.live:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         docs = []
         for name in names:
             with urlopen(f"{ORIGIN}/{name}", timeout=20) as response:
-                assert response.status == 200 and response.headers.get_content_type() == "text/plain"
+                assert response.status == 200
+                types = ("application/xml", "text/xml") if name.endswith(".xml") else ("text/plain",)
+                assert response.headers.get_content_type() in types, name
                 docs.append(response.read().decode("utf-8"))
         validate(*docs, revision=revision)
     else:
